@@ -30,6 +30,11 @@ const specialOpeningHours={
 };
 
 const specialClosures={
+  '2026-11-29':{
+    reason:'Sonderpause',
+    announceFrom:'2026-11-29',
+    announcement:'Sonntag, 29. November geschlossen. Ab Dienstag wieder geöffnet.'
+  },
   '2026-12-24':{
     reason:'Heiligabend',
     announceFrom:'2026-09-29',
@@ -48,6 +53,14 @@ const specialClosures={
 };
 
 const specialHoursNotices=[
+  {
+    start:'2026-11-29',
+    end:'2026-11-29',
+    dateLabel:'So., 29. November',
+    reason:'Heute geschlossen',
+    status:'GESCHLOSSEN',
+    kind:'closed'
+  },
   {
     start:'2026-10-09',
     end:'2026-10-09',
