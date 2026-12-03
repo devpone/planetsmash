@@ -367,8 +367,16 @@
     button.addEventListener('click', () => openChooser(row));
   });
 
+  const pickupChoices = ['So schnell wie möglich', 'In 20 Minuten', 'In 30 Minuten', 'In 45 Minuten',
+    'In 60 Minuten', 'Anderen Zeitpunkt angeben'];
+  const customPickupOption = 'Anderen Zeitpunkt angeben';
+  let pickupChoice = pickupChoices[0];
+  let pickupCustom = '';
+  const pickupText = () => pickupChoice === customPickupOption ? pickupCustom.trim() :
+    pickupChoice.startsWith('In ') ? pickupChoice + ' (ab Versand der Anfrage)' : pickupChoice;
   const summary = () => items.map(item => item.quantity + '× ' + tr(item.name) +
-    (item.detail ? ' (' + localDetail(item.detail) + ')' : '') + ' – ' + money(item.price * item.quantity)).join('\n');
+    (item.detail ? ' (' + localDetail(item.detail) + ')' : '') + ' – ' + money(item.price * item.quantity)).join('\n') +
+    '\nGewünschte Abholzeit: ' + pickupText();
 
   function openCart() {
     dialog.replaceChildren();
@@ -402,15 +410,55 @@
     });
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
     addText(dialog, 'p', 'Zwischensumme: ' + money(total), 'order-total');
+    const pickupSelect = selectField(dialog, 'Wann soll dein Essen fertig sein?', pickupChoices);
+    pickupSelect.value = pickupChoice;
+    const customPickupLabel = addText(dialog, 'label', 'Andere gewünschte Abholzeit', 'order-field');
+    const customPickupInput = document.createElement('input');
+    customPickupInput.type = 'text';
+    customPickupInput.maxLength = 60;
+    customPickupInput.placeholder = 'z. B. um 19:30 Uhr oder in 90 Minuten';
+    customPickupInput.value = pickupCustom;
+    customPickupInput.required = pickupChoice === customPickupOption;
+    customPickupLabel.append(customPickupInput);
+    // The existing .order-field has display:block, so hide this label explicitly.
+    customPickupLabel.style.display = pickupChoice === customPickupOption ? '' : 'none';
+    addText(dialog, 'p', 'Die gewünschte Abholzeit ist erst nach unserer Bestätigung verbindlich.', 'order-small');
     addText(dialog, 'p', 'Softgetränke sind in Dosen. 0,25 € Pfand je Getränk sind in der Zwischensumme enthalten. Preis und Verfügbarkeit bitte beim Anruf bestätigen lassen.', 'order-small');
     addText(dialog, 'p', 'Wichtig: Eine WhatsApp-Nachricht ist noch keine angenommene Bestellung. Deine Bestellung gilt erst, wenn wir sie ausdrücklich bestätigen. Falls du keine Antwort bekommst, ruf bitte an.', 'order-warning');
     const actions = addText(dialog, 'div', '', 'order-actions');
     const whatsapp = addText(actions, 'a', 'Per WhatsApp anfragen ↗', 'order-whatsapp');
-    whatsapp.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(
-      tr('Hallo Planet Smashburger, ich möchte Folgendes zur Abholung anfragen:') + '\n\n' +
-      summary() + '\n' + tr('Zwischensumme:') + ' ' + money(total) + ' ' + tr('(inkl. 0,25 € Pfand je Getränk)') + '\n\n' +
-      tr('Bitte bestätigt mir Bestellung, Endpreis und Abholzeit. Mir ist klar, dass die Anfrage ohne eure Antwort noch keine angenommene Bestellung ist.')
-    );
+    const updateWhatsappLink = () => {
+      whatsapp.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(
+        tr('Hallo Planet Smashburger, ich möchte Folgendes zur Abholung anfragen:') + '\n\n' +
+        summary() + '\n' + tr('Zwischensumme:') + ' ' + money(total) + ' ' + tr('(inkl. 0,25 € Pfand je Getränk)') + '\n\n' +
+        tr('Bitte bestätigt mir Bestellung, Endpreis und Abholzeit. Mir ist klar, dass die Anfrage ohne eure Antwort noch keine angenommene Bestellung ist.')
+      );
+    };
+    const checkPickupTime = () => {
+      if (pickupChoice === customPickupOption && !pickupCustom.trim()) {
+        customPickupInput.setCustomValidity('Bitte gib deine gewünschte Abholzeit ein.');
+        customPickupInput.reportValidity();
+        customPickupInput.focus();
+        return false;
+      }
+      return true;
+    };
+    pickupSelect.addEventListener('change', () => {
+      pickupChoice = pickupSelect.value;
+      customPickupLabel.style.display = pickupChoice === customPickupOption ? '' : 'none';
+      customPickupInput.required = pickupChoice === customPickupOption;
+      customPickupInput.setCustomValidity('');
+      updateWhatsappLink();
+    });
+    customPickupInput.addEventListener('input', () => {
+      pickupCustom = customPickupInput.value;
+      customPickupInput.setCustomValidity('');
+      updateWhatsappLink();
+    });
+    updateWhatsappLink();
+    whatsapp.addEventListener('click', event => {
+      if (!checkPickupTime()) event.preventDefault();
+    });
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener noreferrer';
     const call = addText(actions, 'a', 'Jetzt anrufen ↗', 'order-call');
@@ -418,6 +466,7 @@
     const copy = addText(actions, 'button', 'Liste kopieren', 'order-copy');
     copy.type = 'button';
     copy.addEventListener('click', async () => {
+      if (!checkPickupTime()) return;
       try {
         await navigator.clipboard.writeText(summary());
         copy.textContent = 'Liste kopiert ✓';
