@@ -8,6 +8,18 @@
   const money = cents => new Intl.NumberFormat('de-DE', {style:'currency', currency:'EUR'}).format(cents / 100);
   const sauces = ['Area 51', 'Roswell BBQ', 'Planet Mac', 'Käsesauce', 'Käsesoße scharf', 'Joppiesauce', 'Mayonnaise', 'Ketchup', 'Trüffelmayonnaise'];
   const drinks = ['Cola', 'Cola Zero', 'Fanta', 'Fanta Exotic', 'Sprite', 'Wasser mit Kohlensäure', 'Wasser ohne Kohlensäure'];
+  // Use the same free sauce choices as the standalone burger builder.
+  const burgerSauces = ['Area 51', 'Planet Mac', 'Roswell BBQ', 'Käsesoße', 'Käsesoße scharf',
+    'Trüffelmayonnaise', 'Joppiesoße', 'Mayonnaise', 'Ketchup', 'Grüne Chili-Soße', 'Keine Burgersoße'];
+  const standardBurgerSauce = {
+    'Classic Cheese': 'Area 51',
+    'Chili Cheese': 'Area 51',
+    'Bacon BBQ': 'Roswell BBQ',
+    'Galactic Potato': 'Planet Mac',
+    'Con Carne': 'Area 51',
+    'Planet Mac Burger': 'Planet Mac',
+    'Bacon & Egg': 'Roswell BBQ'
+  };
   let items = [];
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '[]');
@@ -136,7 +148,10 @@
       'Chili Cheese Nuggetz': [['Käsesauce',150],['Käsesoße scharf',150]]
     };
     const isLoadedFries = !!row.closest('[data-loaded-fries]');
-    const removalChoices = isLoadedFries ? [] : (removalsByItem[name] || []);
+    // The burger's sauces are changed through dropdowns, avoiding conflicting "Ohne" checkboxes.
+    const removableSauces = ['Area 51', 'Roswell BBQ', 'Planet Mac', 'Käsesauce', 'Käsesoße scharf'];
+    const removalChoices = isLoadedFries ? [] : (removalsByItem[name] || []).filter(ingredient =>
+      !isBurger || !removableSauces.includes(ingredient));
     const burgerExtraChoices = burgerExtrasByItem[name] || [];
     const foodExtraChoices = isLoadedFries ? [] : (foodExtrasByItem[name] || []);
     const form = document.createElement('form');
@@ -154,7 +169,7 @@
       'Wasser mit / ohne': ['Wasser mit Kohlensäure', 'Wasser ohne Kohlensäure']
     };
     const variant = variantChoices[name] ? selectField(form, 'Auswahl', variantChoices[name]) : null;
-    let menuToggle, menuFries, sauce, drink, veggie, patty;
+    let menuToggle, menuFries, sauce, drink, veggie, patty, burgerSauce, burgerCheese;
     const burgerExtras = [];
     const friesExtras = [];
     const removals = [];
@@ -197,6 +212,12 @@
       const syncMenuOptions = () => { menuOptions.hidden = !menuToggle.checked; };
       onlyBurger.addEventListener('change', syncMenuOptions);
       menuToggle.addEventListener('change', syncMenuOptions);
+      // Burger sauce choices stay visible whether ordering a burger alone or as a menu.
+      // Sauce for the menu fries is an independent selection.
+      burgerSauce = selectField(form, 'Burgersoße auf dem Burger (kostenlos tauschen)', burgerSauces);
+      burgerSauce.value = standardBurgerSauce[name] || burgerSauces[0];
+      burgerCheese = selectField(form, 'Käsesoße auf dem Burger (kostenlos tauschen)', ['Käsesoße', 'Käsesoße scharf', 'Keine Käsesoße']);
+      burgerCheese.value = name === 'Chili Cheese' ? 'Käsesoße scharf' : 'Käsesoße';
       const veggieLabel = addText(form, 'label', '', 'order-check');
       veggie = document.createElement('input');
       veggie.type = 'checkbox';
@@ -296,6 +317,16 @@
         const menuFriesName = menuFries?.selectedIndex === 1 ? 'Süßkartoffelpommes' : 'Pommes';
         if (menuFries?.selectedIndex === 1) cents += 200;
         details.push('Menü mit ' + menuFriesName + ', ' + sauce.value + ', ' + drink.value);
+      }
+      if (burgerSauce && burgerSauce.value !== (standardBurgerSauce[name] || burgerSauces[0])) {
+        details.push('Burgersoße: ' + (burgerSauce.value === 'Keine Burgersoße' ? 'keine' : burgerSauce.value)
+          + ' statt ' + (standardBurgerSauce[name] || burgerSauces[0]));
+      }
+      if (burgerCheese) {
+        const originalCheese = name === 'Chili Cheese' ? 'Käsesoße scharf' : 'Käsesoße';
+        if (burgerCheese.value !== originalCheese) {
+          details.push('Käsesoße: ' + (burgerCheese.value === 'Keine Käsesoße' ? 'keine' : burgerCheese.value));
+        }
       }
       if (veggie?.checked) { cents += (1 + patty.selectedIndex) * 100; details.push('Veggie-Patty'); }
       if (patty && patty.selectedIndex) { cents += patty.selectedIndex * 300; details.push(patty.selectedIndex + (veggie?.checked ? (patty.selectedIndex === 1 ? ' extra Veggie-Patty' : ' extra Veggie-Patties') : ' extra Patty')); }
