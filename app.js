@@ -22,7 +22,7 @@ function getBerlinParts(now = new Date()) {
   };
 }
 
-const openingHours=[14,null,16,16,16,16,16];
+const openingHours=[16,null,16,16,16,16,16];
 
 // Einmalige Abweichungen; die regulaeren Zeiten bleiben unveraendert.
 const specialOpeningHours={

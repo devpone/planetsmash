@@ -14,7 +14,7 @@ Datenschutz|Privacy|Gizlilik|الخصوصية|Privacidad|Nepenî
 Anrufe während der Öffnungszeiten|Calls during opening hours|Çalışma saatlerinde arayın|اتصلوا خلال ساعات العمل|Llamadas durante el horario de apertura|Di demjimêrên vekirî de telefon bikin
 Route planen ↗|Get directions ↗|Yol tarifi ↗|الاتجاهات ↗|Cómo llegar ↗|Rê nîşan bide ↗
 Route planen|Get directions|Yol tarifi|الاتجاهات|Cómo llegar|Rê nîşan bide
-Di–Sa 16–22 Uhr · So 14–22 Uhr|Tue–Sat 16:00–22:00 · Sun 14:00–22:00|Sal–Cmt 16.00–22.00 · Paz 14.00–22.00|الثلاثاء–السبت 16:00–22:00 · الأحد 14:00–22:00|Mar–sáb 16–22 h · dom 14–22 h|Sêşem–Şemî 16–22 · Yekşem 14–22
+Di–Sa 16–22 Uhr · So 16–22 Uhr|Tue–Sat 16:00–22:00 · Sun 16:00–22:00|Sal–Cmt 16.00–22.00 · Paz 16.00–22.00|الثلاثاء–السبت 16:00–22:00 · الأحد 16:00–22:00|Mar–sáb 16–22 h · dom 16–22 h|Sêşem–Şemî 16–22 · Yekşem 16–22
 Dein nächster Lieblingsburger?|Your next favourite burger?|Yeni favori burgerin?|برغرك المفضل القادم؟|¿Tu próxima hamburguesa favorita?|Burgera te ya nû ya hezkirî?
 Auf diesem Planeten.|On this planet.|Bu gezegende.|على هذا الكوكب.|En este planeta.|Li ser vê gerstêrkê.
 01 / GESCHMACK MIT ANZIEHUNGSKRAFT|01 / IRRESISTIBLE FLAVOUR|01 / KARŞI KONULMAZ LEZZET|01 / نكهة لا تُقاوَم|01 / SABOR IRRESISTIBLE|01 / TEHMA KU MIROV DİKİŞÎNE
@@ -620,7 +620,7 @@ Datenschutz|Privacy
 Anrufe während der Öffnungszeiten|Chiamate durante gli orari di apertura
 Route planen ↗|Indicazioni stradali ↗
 Route planen|Indicazioni stradali
-Di–Sa 16–22 Uhr · So 14–22 Uhr|Mar–Sab 16–22 · Dom 14–22
+Di–Sa 16–22 Uhr · So 16–22 Uhr|Mar–Sab 16–22 · Dom 16–22
 Dein nächster Lieblingsburger?|Il tuo prossimo burger preferito?
 Auf diesem Planeten.|Su questo pianeta.
 01 / GESCHMACK MIT ANZIEHUNGSKRAFT|01 / GUSTO CHE ATTRAE
