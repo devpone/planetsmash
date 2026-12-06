@@ -23,6 +23,7 @@ function getBerlinParts(now = new Date()) {
 }
 
 const openingHours=[16,null,16,16,16,16,16];
+const closingHours=[21,null,22,22,22,22,22];
 
 // Einmalige Abweichungen; die regulaeren Zeiten bleiben unveraendert.
 const specialOpeningHours={
@@ -112,8 +113,9 @@ function getOpeningStatus(now = new Date()) {
   const time=hour+minute/60;
   const closure=getSpecialClosure(parts);
   const todayOpen=getScheduledOpening(parts);
+  const todayClose=closingHours[day];
 
-  if(!closure && todayOpen!==null && time>=todayOpen && time<22) return 'Jetzt geöffnet · bis 22 Uhr';
+  if(!closure && todayOpen!==null && time>=todayOpen && time<todayClose) return `Jetzt geöffnet · bis ${todayClose} Uhr`;
   if(!closure && todayOpen!==null && time<todayOpen) return `Heute ab ${todayOpen} Uhr geöffnet`;
 
   let offset=1;
@@ -133,11 +135,12 @@ function getCountdown(now = new Date()) {
   const {day,hour,minute,second}=parts;
   const current=day*86400+hour*3600+minute*60+second;
   const open=getScheduledOpening(parts);
+  const close=closingHours[day];
   let target;
   let label;
 
-  if(open!==null && current>=day*86400+open*3600 && current<day*86400+22*3600){
-    target=day*86400+22*3600;
+  if(open!==null && current>=day*86400+open*3600 && current<day*86400+close*3600){
+    target=day*86400+close*3600;
     label='Schließt in';
   } else {
     label='Öffnet in';
