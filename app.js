@@ -39,17 +39,22 @@ const specialClosures={
   '2026-12-24':{
     reason:'Heiligabend',
     announceFrom:'2026-09-29',
-    announcement:'24.–26. Dezember geschlossen – Heiligabend & Weihnachten.'
+    announcement:'24.–27. Dezember geschlossen. Montag, 28. Dezember: Ruhetag. Wieder offen ab Dienstag, 29. Dezember, 16 Uhr.'
   },
   '2026-12-25':{
     reason:'1. Weihnachtstag',
     announceFrom:'2026-09-29',
-    announcement:'24.–26. Dezember geschlossen – Heiligabend & Weihnachten.'
+    announcement:'24.–27. Dezember geschlossen. Montag, 28. Dezember: Ruhetag. Wieder offen ab Dienstag, 29. Dezember, 16 Uhr.'
   },
   '2026-12-26':{
     reason:'2. Weihnachtstag',
     announceFrom:'2026-09-29',
-    announcement:'24.–26. Dezember geschlossen – Heiligabend & Weihnachten.'
+    announcement:'24.–27. Dezember geschlossen. Montag, 28. Dezember: Ruhetag. Wieder offen ab Dienstag, 29. Dezember, 16 Uhr.'
+  },
+  '2026-12-27':{
+    reason:'Weihnachtspause',
+    announceFrom:'2026-09-29',
+    announcement:'24.–27. Dezember geschlossen. Montag, 28. Dezember: Ruhetag. Wieder offen ab Dienstag, 29. Dezember, 16 Uhr.'
   }
 };
 
@@ -80,9 +85,9 @@ const specialHoursNotices=[
   },
   {
     start:'2026-09-29',
-    end:'2026-12-26',
-    dateLabel:'24.–26. Dezember',
-    reason:'Heiligabend & Weihnachten',
+    end:'2026-12-28',
+    dateLabel:'24.–27. Dezember',
+    reason:'Mo., 28. Dezember: Ruhetag. Wieder offen ab Di., 29. Dezember, 16 Uhr.',
     status:'GESCHLOSSEN',
     kind:'closed'
   }
