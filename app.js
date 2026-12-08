@@ -55,6 +55,16 @@ const specialClosures={
     reason:'Weihnachtspause',
     announceFrom:'2026-09-29',
     announcement:'24.–27. Dezember geschlossen. Montag, 28. Dezember: Ruhetag. Wieder offen ab Dienstag, 29. Dezember, 16 Uhr.'
+  },
+  '2026-12-31':{
+    reason:'Silvester',
+    announceFrom:'2026-12-08',
+    announcement:'31. Dezember und 1. Januar geschlossen. Wieder offen ab Samstag, 2. Januar, 16 Uhr.'
+  },
+  '2027-01-01':{
+    reason:'Neujahr',
+    announceFrom:'2026-12-08',
+    announcement:'31. Dezember und 1. Januar geschlossen. Wieder offen ab Samstag, 2. Januar, 16 Uhr.'
   }
 };
 
@@ -86,8 +96,24 @@ const specialHoursNotices=[
   {
     start:'2026-09-29',
     end:'2026-12-28',
-    dateLabel:'24.–27. Dezember',
-    reason:'Mo., 28. Dezember: Ruhetag. Wieder offen ab Di., 29. Dezember, 16 Uhr.',
+    dateLabel:'24.–28. Dezember',
+    reason:'Weihnachtspause. Montag, 28. Dezember: regulärer Ruhetag.',
+    status:'GESCHLOSSEN',
+    kind:'closed'
+  },
+  {
+    start:'2026-12-08',
+    end:'2026-12-30',
+    dateLabel:'29. und 30. Dezember',
+    reason:'Regulär geöffnet.',
+    status:'16–22 UHR',
+    kind:'open'
+  },
+  {
+    start:'2026-12-08',
+    end:'2027-01-01',
+    dateLabel:'31. Dezember und 1. Januar',
+    reason:'Silvester und Neujahr. Wieder offen ab Samstag, 2. Januar, 16 Uhr.',
     status:'GESCHLOSSEN',
     kind:'closed'
   }
