@@ -8,6 +8,7 @@
   ];
   const sauces = ['Area 51', 'Planet Mac', 'Roswell BBQ', 'Käsesoße', 'Käsesoße scharf',
     'Trüffelmayonnaise', 'Joppiesoße', 'Mayonnaise', 'Ketchup', 'Grüne Chili-Soße'];
+  const sauceLabel = name => name === 'Trüffelmayonnaise' ? name + ' · Hausgemacht' : name;
   const money = cents => new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'}).format(cents / 100);
   const count = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
 
@@ -101,7 +102,7 @@
 
     const included = section(form, '3 / Deine Soßen · inklusive');
     const cheese = select(included, 'Käsesoße', [['Käsesoße', 'Käsesoße'], ['Käsesoße scharf', 'Käsesoße scharf'], ['', 'Keine Käsesoße']]);
-    const sauce = select(included, 'Eine Burgersoße nach Wahl', [...sauces.map(name => [name, name]), ['', 'Keine Burgersoße']]);
+    const sauce = select(included, 'Eine Burgersoße nach Wahl', [...sauces.map(name => [name, sauceLabel(name)]), ['', 'Keine Burgersoße']]);
 
     const extras = section(form, '4 / Deine Toppings');
     const toppingFields = toppings.map(([name, cost]) => ({name, input: select(extras, name + ' · je +' + money(cost), quantities(3))}));
@@ -109,7 +110,7 @@
     extraBox.className = 'builder-extra-sauces';
     text(extraBox, 'summary', '5 / Extra Soßen · je Portion +1,00 €');
     form.append(extraBox);
-    const sauceFields = sauces.map(name => ({name, input: select(extraBox, name, quantities(3))}));
+    const sauceFields = sauces.map(name => ({name, input: select(extraBox, sauceLabel(name), quantities(3))}));
 
     const wishes = text(form, 'label', 'Weitere Wünsche (optional)', 'order-field');
     const note = document.createElement('input');

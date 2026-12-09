@@ -12,6 +12,7 @@
   ];
   const sauces = ['Area 51', 'Planet Mac', 'Roswell BBQ', 'Käsesoße', 'Käsesoße scharf',
     'Trüffelmayonnaise', 'Joppiesoße', 'Mayonnaise', 'Ketchup', 'Grüne Chili-Soße'];
+  const saucePrice = name => name === 'Trüffelmayonnaise' ? 200 : 150;
   const money = cents => new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR'}).format(cents / 100);
   function quote(state) {
     if (!Object.hasOwn(bases, state.base) || !['normal', 'big'].includes(state.size)) return {valid: false};
@@ -21,7 +22,7 @@
         [...Object.values(extra), ...Object.values(sauce)].some(qty => !Number.isInteger(qty) || qty < 0 || qty > 3)) return {valid: false};
     return {valid: true, price: bases[state.base][state.size] +
       toppings.reduce((sum, [name, price]) => sum + (extra[name] || 0) * price, 0) +
-      Object.values(sauce).reduce((sum, qty) => sum + qty * 150, 0)};
+      Object.entries(sauce).reduce((sum, [name, qty]) => sum + qty * saucePrice(name), 0)};
   }
   window.PSB_FRIES = {bases, toppings, sauces, quote};
   const trigger = document.querySelector('[data-fries-builder]');
@@ -68,8 +69,11 @@
     const baseBox = section(form, '1 / Deine Pommes');
     const base = select(baseBox, 'Pommesart', Object.entries(bases).map(([key, value]) => [key, value.name]));
     const size = select(baseBox, 'Portionsgröße', [['normal', 'Normal · 3,50 €'], ['big', 'Big · 5,50 €']]);
-    const sauceBox = section(form, '2 / Deine Soßen · je Portion +1,50 €');
-    const sauceFields = sauces.map(name => ({name, input: select(sauceBox, name, quantities)}));
+    const sauceBox = section(form, '2 / Deine Soßen');
+    const sauceFields = sauces.map(name => {
+      const label = name === 'Trüffelmayonnaise' ? name + ' · Hausgemacht' : name;
+      return {name, input: select(sauceBox, label + ' · je +' + money(saucePrice(name)), quantities)};
+    });
     const toppingBox = section(form, '3 / Deine Toppings');
     const toppingFields = toppings.map(([name, price]) => ({name, input: select(toppingBox, name + ' · je +' + money(price), quantities)}));
     const noteBox = text(form, 'label', 'Weitere Wünsche (optional)', 'order-field');

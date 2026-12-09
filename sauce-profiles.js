@@ -8,7 +8,7 @@
     {key:'bbq', name:'Roswell BBQ', title:'BBQ-Soße', notes:'Rauchig · kräftig · leicht süßlich', aliases:['Roswell BBQ Sauce','Roswell BBQ']},
     {key:'hot', name:'Käsesoße scharf', title:'Käsesoße scharf', notes:'Cremig · käsig · mit Chili verfeinert', aliases:['Scharfe Käsesoße','scharfe Käsesauce','Käsesauce scharf','Käsesoße scharf']},
     {key:'cheese', name:'Käsesoße', title:'Käsesoße', notes:'Warm · cremig · vollmundiger Cheddar', aliases:['Käsesauce','Käsesoße']},
-    {key:'truffle', name:'Trüffelmayonnaise', title:'Trüffel-Mayonnaise', notes:'Cremig · aromatisch · Trüffelnote', aliases:['Trüffelmayonnaise','Trüffel-Mayonnaise']},
+    {key:'truffle', name:'Trüffelmayonnaise', title:'Hausgemacht', notes:'Cremig · aromatisch · Trüffelnote', aliases:['Trüffelmayonnaise','Trüffel-Mayonnaise']},
     {key:'joppie', name:'Joppiesoße', title:'Joppiesoße', notes:'Cremig · würzig', aliases:['Joppiesauce','Joppiesoße']},
     {key:'mayo', name:'Mayonnaise', title:'Mayonnaise', notes:'Cremig · mild', aliases:['Mayonnaise','Mayo']},
     {key:'ketchup', name:'Ketchup', title:'Ketchup', notes:'Tomatig · mild · leicht süßlich', aliases:['Ketchup']},
