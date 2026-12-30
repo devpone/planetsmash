@@ -20,10 +20,11 @@
     'Planet Mac Burger': 'Planet Mac',
     'Bacon & Egg': 'Roswell BBQ'
   };
+  const isUnavailable = name => typeof name === 'string' && name.trim().toLowerCase() === 'currywurst';
   let items = [];
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(saved)) items = saved.filter(item => typeof item.name === 'string' && Number.isInteger(item.price) && Number.isInteger(item.quantity) && item.quantity > 0).slice(0, 50).map(item => {
+    if (Array.isArray(saved)) items = saved.filter(item => !isUnavailable(item?.name) && typeof item.name === 'string' && Number.isInteger(item.price) && Number.isInteger(item.quantity) && item.quantity > 0).slice(0, 50).map(item => {
       // Correct carts saved before the Veggie surcharge was applied to extra patties.
       const extra = item.detail?.match(/(?:^| · )([1-5]) extra Patty(?= · |$)/);
       let corrected = item;
@@ -68,7 +69,7 @@
   // Shared entry point for the burger builder and the existing shopping list.
   window.PSB_CART = {
     add(item) {
-      if (typeof item.name !== 'string' || typeof item.detail !== 'string' || !Number.isInteger(item.price) || item.price < 0) return false;
+      if (isUnavailable(item.name) || typeof item.name !== 'string' || typeof item.detail !== 'string' || !Number.isInteger(item.price) || item.price < 0) return false;
       const match = items.find(saved => saved.name === item.name && saved.detail === item.detail && saved.price === item.price);
       if (match) match.quantity += 1;
       else items.push({...item, quantity: 1, depositIncluded: false});
@@ -144,7 +145,6 @@
       'Süßkartoffelpommes': [['Jalapeños',150],['Extra Bacon',150],['Geschmorte Zwiebeln',150],['Röstzwiebeln',150],['Spiegelei',150],['Käsesauce',150],['Käsesoße scharf',150]],
       'Chili con Carne Pommes': [['Jalapeños',150],['Extra Bacon',150],['Röstzwiebeln',150],['Spiegelei',150],['Käsesauce',150],['Käsesoße scharf',150]],
       'Smashpommes': [['Jalapeños',150],['Extra Bacon',150],['Röstzwiebeln',150],['Spiegelei',150],['Käsesauce',150],['Käsesoße scharf',150]],
-      'Currywurst': [['Zweite Currywurst',390],['Pommes normal',300],['Pommes groß',500],['Mayonnaise',100],['Ketchup',100]],
       'Chili Cheese Nuggetz': [['Käsesauce',150],['Käsesoße scharf',150]]
     };
     const isLoadedFries = !!row.closest('[data-loaded-fries]');
@@ -279,14 +279,6 @@
       .replace(/^Geschmorte Zwiebeln gegen Röstzwiebeln tauschen$/, 'Geschmorte Zwiebeln')
       .toLowerCase();
     const allExtras = [...burgerExtras, ...friesExtras];
-    if (name === 'Currywurst') {
-      const regularFries = friesExtras.find(extra => extra.name === 'Pommes normal');
-      const largeFries = friesExtras.find(extra => extra.name === 'Pommes groß');
-      if (regularFries && largeFries) {
-        regularFries.input.addEventListener('change', () => { if (regularFries.input.checked) largeFries.input.checked = false; });
-        largeFries.input.addEventListener('change', () => { if (largeFries.input.checked) regularFries.input.checked = false; });
-      }
-    }
     for (const removal of removals) {
       const conflicts = allExtras.filter(extra => ingredientKey(extra.name) === ingredientKey(removal.name));
       removal.input.addEventListener('change', () => {

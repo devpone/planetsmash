@@ -76,7 +76,6 @@ Rindfleischpatty, warme Käsesauce, mehr Tomate, mehr Salat, mehr Essiggurken, m
 Rindfleischpatty, Bacon, warme Käsesauce, Tomate, Essiggurken, Spiegelei und Roswell BBQ Sauce.|Beef patty, bacon, warm cheese sauce, tomato, pickles, fried egg and Roswell BBQ sauce.|Dana köftesi, bacon, sıcak peynir sosu, domates, turşu, sahanda yumurta ve Roswell BBQ sosu.|قطعة لحم بقري، بيكون، صلصة جبن دافئة، طماطم، مخلل، بيضة مقلية وصلصة Roswell BBQ.|Carne de vacuno, beicon, salsa de queso caliente, tomate, pepinillos, huevo frito y salsa Roswell BBQ.|Pattya goştê ga, bacon, sosa penîrê germ, firengî, turşî, hêka sor û sosa Roswell BBQ.
 Crunchy Pommes (big), hausgemachtes Chili con Carne aus Rind, warme Käsesauce und geschmorte Zwiebeln.|Large crunchy fries, homemade beef chilli con carne, warm cheese sauce and caramelised onions.|Büyük çıtır patates, ev yapımı dana chili con carne, sıcak peynir sosu ve kavrulmuş soğan.|بطاطس مقلية كبيرة ومقرمشة، تشيلي كون كارني بقري منزلي، صلصة جبن دافئة وبصل مطهو.|Patatas crujientes grandes, chili con carne casero de vacuno, salsa de queso caliente y cebolla pochada.|Pommesa mezin a qijik, chili con carne ya goştê ga ya malê, sosa penîrê germ û pîvazê sor.
 Crunchy Pommes (big), knuspriges Hackfleisch, geschmorte Zwiebeln und warme Käsesauce.|Large crunchy fries, crispy minced beef, caramelised onions and warm cheese sauce.|Büyük çıtır patates, çıtır kıyma, kavrulmuş soğan ve sıcak peynir sosu.|بطاطس مقلية كبيرة ومقرمشة، لحم مفروم مقرمش، بصل مطهو وصلصة جبن دافئة.|Patatas crujientes grandes, carne picada crujiente, cebolla pochada y salsa de queso caliente.|Pommesa mezin a qijik, goştê hûrkirî yê qijik, pîvazê sor û sosa penîrê germ.
-Pommes mit Currywurst und Mayonnaise.|Fries with curry sausage and mayonnaise.|Currywurst ve mayonezli patates.|بطاطس مقلية مع نقانق الكاري والمايونيز.|Patatas con salchicha al curry y mayonesa.|Pommes bi sosîsa curry û mayonezê.
 Pommes|Fries|Patates kızartması|بطاطس مقلية|Patatas fritas|Pommes
 Süßkartoffelpommes|Sweet potato fries|Tatlı patates kızartması|بطاطس حلوة مقلية|Patatas de boniato|Pommesa kartolê şîrîn
 Käsesauce|Cheese sauce|Peynir sosu|صلصة الجبن|Salsa de queso|Sosa penîrê
@@ -476,7 +475,6 @@ Ohne Chili con Carne|No chili con carne|Chili con carne olmasın|بدون تشي
 Ohne Röstzwiebeln|No crispy onions|Çıtır soğan olmasın|بدون بصل مقرمش|Sin cebolla crujiente|Bê pîvazê qijik
 Ohne Spiegelei|No fried egg|Sahanda yumurta olmasın|بدون بيضة مقلية|Sin huevo frito|Bê hêka sor
 Ohne Hackfleisch|No minced beef|Kıyma olmasın|بدون لحم مفروم|Sin carne picada|Bê goştê hûrkirî
-Ohne Currywurst|No currywurst|Currywurst olmasın|بدون كاري فورست|Sin currywurst|Bê currywurst
 Ohne Mayonnaise|No mayonnaise|Mayonez olmasın|بدون مايونيز|Sin mayonesa|Bê mayonez
 `;
 
@@ -680,7 +678,6 @@ Rindfleischpatty, warme Käsesauce, mehr Tomate, mehr Salat, mehr Essiggurken, m
 Rindfleischpatty, Bacon, warme Käsesauce, Tomate, Essiggurken, Spiegelei und Roswell BBQ Sauce.|Patty di manzo, bacon, salsa al formaggio calda, pomodoro, cetriolini, uovo al tegamino e salsa Roswell BBQ.
 Crunchy Pommes (big), hausgemachtes Chili con Carne aus Rind, warme Käsesauce und geschmorte Zwiebeln.|Patatine croccanti grandi, chili con carne di manzo fatto in casa, salsa al formaggio calda e cipolle stufate.
 Crunchy Pommes (big), knuspriges Hackfleisch, geschmorte Zwiebeln und warme Käsesauce.|Patatine croccanti grandi, manzo macinato croccante, cipolle stufate e salsa al formaggio calda.
-Pommes mit Currywurst und Mayonnaise.|Patatine con currywurst e maionese.
 Pommes|Patatine
 Süßkartoffelpommes|Patatine di patata dolce
 Käsesauce|Salsa al formaggio
@@ -1000,7 +997,6 @@ Ohne Chili con Carne|Senza chili con carne
 Ohne Röstzwiebeln|Senza cipolle croccanti
 Ohne Spiegelei|Senza uovo al tegamino
 Ohne Hackfleisch|Senza carne macinata
-Ohne Currywurst|Senza currywurst
 Ohne Mayonnaise|Senza maionese
 `;
 
@@ -1132,7 +1128,6 @@ Burger-Party in Solingen selbst machen: Burger-Balls, vorbereitete Smash-Patties
 translationRows += `
 Soße kommt im Becher.|Sauce comes in a cup.|Sos kapta gelir.|تأتي الصلصة في علبة.|La salsa viene en un vasito.|Sos di qedehekê de tê.
 Pommes im Menü|Fries in the meal|Menüde patates|البطاطس في الوجبة|Patatas del menú|Pommes di menûyê de
-Zweite Currywurst|Second currywurst|İkinci currywurst|قطعة كاري فورست ثانية|Segunda currywurst|Currywursta duyem
 Pommes normal|Regular fries|Normal patates|بطاطس عادية|Patatas normales|Pommes normal
 Pommes groß|Large fries|Büyük patates|بطاطس كبيرة|Patatas grandes|Pommes mezin
 PLANET SMASHBURGER // DIREKT VOM GRILL|PLANET SMASHBURGER // STRAIGHT FROM THE GRILL|PLANET SMASHBURGER // DOĞRUDAN IZGARADAN|PLANET SMASHBURGER // مباشرة من الشواية|PLANET SMASHBURGER // DIRECTO DE LA PARRILLA|PLANET SMASHBURGER // RASTERAST JI GRÎLÊ
@@ -1142,7 +1137,6 @@ PLANET SMASHBURGER // DIREKT VOM GRILL|PLANET SMASHBURGER // STRAIGHT FROM THE G
 italianRows += `
 Soße kommt im Becher.|La salsa viene servita in un bicchierino.
 Pommes im Menü|Patatine nel menu
-Zweite Currywurst|Seconda currywurst
 Pommes normal|Patatine normali
 Pommes groß|Patatine grandi
 PLANET SMASHBURGER // DIREKT VOM GRILL|PLANET SMASHBURGER // DIRETTAMENTE DALLA GRIGLIA
